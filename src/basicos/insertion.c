@@ -2,9 +2,21 @@
 
 void insertionSort(int v[], int n, Metricas *m)
 {
-    /* TODO: Salve a chave, desloque os valores maiores e insira a chave no espaço aberto. */
-    (void)v;
-    (void)n;
-    (void)m;
-}
+    for (int i = 1; i < n; ++i) {
+        int chave = v[i];
+        int j = i - 1;
 
+        while (j >= 0) {
+            ++m->comparacoes;
+            if (v[j] <= chave) {
+                break;
+            }
+
+            v[j + 1] = v[j];
+            ++m->trocas;
+            --j;
+        }
+
+        v[j + 1] = chave;
+    }
+}

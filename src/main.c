@@ -16,7 +16,7 @@ typedef struct {
 static const Algoritmo algoritmos[] = {
     {"bubble", bubbleSort},
     {"selection", selectionSort},
-    {"insertion", NULL},
+    {"insertion", insertionSort},
     {"merge", NULL},
     {"quick", NULL},
     {"heap", NULL},
