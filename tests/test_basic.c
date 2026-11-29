@@ -51,8 +51,25 @@ int selection_duplicatas[] = {3, -1, 3, 0};
 falhas += verifica("Selection com vetor desordenado", selectionSort,
                    selection_exemplo, esperado_crescente, 3);
 falhas += verifica("Selection com duplicatas e negativo", selectionSort,
-                   selection_duplicatas, esperado, 4);
-                   
+                   selection_duplicatas, esperado, 4); 
+
+     int insertion_exemplo[] = {5, 1, 4, 2, 8};
+    const int insertion_esperado[] = {1, 2, 4, 5, 8};
+    int insertion_ordenado[] = {1, 2, 3, 4, 5};
+    const int insertion_ordenado_esperado[] = {1, 2, 3, 4, 5};
+
+    falhas += verifica("Insertion com vetor desordenado", insertionSort,
+                       insertion_exemplo, insertion_esperado, 5);
+    falhas += verifica("Insertion com vetor crescente", insertionSort,
+                       insertion_ordenado, insertion_ordenado_esperado, 5);                  
+    int insertion_metricas[] = {5, 1, 4, 2, 8};
+    Metricas m_insertion = {0};
+    insertionSort(insertion_metricas, 5, &m_insertion);
+
+    int metricas_insertion_corretas =
+        m_insertion.comparacoes == 7 && m_insertion.trocas == 4;
+    printf("%s: Insertion com 7 comparações e 4 movimentações\n",
+           metricas_insertion_corretas ? "PASSOU" : "FALHOU");
+    falhas += !metricas_insertion_corretas;
     return falhas ? EXIT_FAILURE : EXIT_SUCCESS;
 }
-
