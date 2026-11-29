@@ -71,5 +71,20 @@ falhas += verifica("Selection com duplicatas e negativo", selectionSort,
     printf("%s: Insertion com 7 comparações e 4 movimentações\n",
            metricas_insertion_corretas ? "PASSOU" : "FALHOU");
     falhas += !metricas_insertion_corretas;
+    int merge_desordenado[] = {5, -1, 5, 0, 2};
+    const int merge_esperado[] = {-1, 0, 2, 5, 5};
+    int merge_invertido[] = {4, 3, 2, 1};
+    const int merge_esperado_invertido[] = {1, 2, 3, 4};
+
+    falhas += verifica("Merge com duplicatas e negativo", mergeSort,
+                       merge_desordenado, merge_esperado, 5);
+    falhas += verifica("Merge com vetor invertido", mergeSort,
+                       merge_invertido, merge_esperado_invertido, 4);
+    int merge_unitario[] = {7};
+    const int merge_unitario_esperado[] = {7};
+
+    falhas += verifica("Merge com vetor vazio", mergeSort, NULL, NULL, 0);
+    falhas += verifica("Merge com vetor unitário", mergeSort,
+                       merge_unitario, merge_unitario_esperado, 1);
     return falhas ? EXIT_FAILURE : EXIT_SUCCESS;
 }
