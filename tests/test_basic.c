@@ -86,5 +86,24 @@ falhas += verifica("Selection com duplicatas e negativo", selectionSort,
     falhas += verifica("Merge com vetor vazio", mergeSort, NULL, NULL, 0);
     falhas += verifica("Merge com vetor unitário", mergeSort,
                        merge_unitario, merge_unitario_esperado, 1);
+    int quick_repetidos[] = {5, -1, 5, 0, 2};
+    const int quick_esperado[] = {-1, 0, 2, 5, 5};
+    int quick_crescente[] = {1, 2, 3, 4, 5};
+    const int quick_esperado_crescente[] = {1, 2, 3, 4, 5};
+    int quick_decrescente[] = {5, 4, 3, 2, 1};
+
+    falhas += verifica("Quick com duplicatas e negativo", quickSort,
+                       quick_repetidos, quick_esperado, 5);
+    falhas += verifica("Quick com vetor crescente", quickSort,
+                       quick_crescente, quick_esperado_crescente, 5);
+    falhas += verifica("Quick com vetor decrescente", quickSort,
+                       quick_decrescente, quick_esperado_crescente, 5);
+
+    int quick_unitario[] = {7};
+    const int quick_esperado_unitario[] = {7};
+
+    falhas += verifica("Quick com vetor vazio", quickSort, NULL, NULL, 0);
+    falhas += verifica("Quick com vetor unitário", quickSort,
+                       quick_unitario, quick_esperado_unitario, 1);
     return falhas ? EXIT_FAILURE : EXIT_SUCCESS;
 }

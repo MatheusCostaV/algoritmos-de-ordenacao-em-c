@@ -18,7 +18,7 @@ static const Algoritmo algoritmos[] = {
     {"selection", selectionSort},
     {"insertion", insertionSort},
     {"merge", mergeSort},
-    {"quick", NULL},
+    {"quick", quickSort},
     {"heap", NULL},
 };
 
