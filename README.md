@@ -4,6 +4,8 @@ Trabalho de Algoritmos e Estruturas de Dados I da UFMA, terceira unidade.
 
 Matheus Victor de Assis Costa
 
+Optei por fazer o trabalho individualmente. Como também vou apresentar sozinho, a previsão é de cerca de 10 minutos, dentro do limite de 20 minutos.
+
 Implementei Bubble, Selection, Insertion, Merge, Quick e Heap Sort. Usei os mesmos vetores para comparar o tempo, as comparações e as trocas de cada algoritmo.
 
 ## Como rodar
