@@ -105,5 +105,19 @@ falhas += verifica("Selection com duplicatas e negativo", selectionSort,
     falhas += verifica("Quick com vetor vazio", quickSort, NULL, NULL, 0);
     falhas += verifica("Quick com vetor unitário", quickSort,
                        quick_unitario, quick_esperado_unitario, 1);
+    int heap_misto[] = {5, -1, 5, 0, 2};
+    const int heap_esperado[] = {-1, 0, 2, 5, 5};
+    int heap_decrescente[] = {4, 3, 2, 1};
+    const int heap_crescente[] = {1, 2, 3, 4};
+    int heap_unitario[] = {7};
+    const int heap_esperado_unitario[] = {7};
+
+    falhas += verifica("Heap com duplicatas e negativo", heapSort,
+                       heap_misto, heap_esperado, 5);
+    falhas += verifica("Heap com vetor decrescente", heapSort,
+                       heap_decrescente, heap_crescente, 4);
+    falhas += verifica("Heap com vetor unitário", heapSort,
+                       heap_unitario, heap_esperado_unitario, 1);
+    falhas += verifica("Heap com vetor vazio", heapSort, NULL, NULL, 0);
     return falhas ? EXIT_FAILURE : EXIT_SUCCESS;
 }

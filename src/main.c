@@ -19,7 +19,7 @@ static const Algoritmo algoritmos[] = {
     {"insertion", insertionSort},
     {"merge", mergeSort},
     {"quick", quickSort},
-    {"heap", NULL},
+    {"heap", heapSort},
 };
 
 int main(int argc, char *argv[])
