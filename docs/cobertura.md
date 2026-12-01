@@ -1,6 +1,6 @@
-# Cobertura de testes
+# Cobertura dos testes
 
-O alvo `make coverage` executou os 24 testes com instrumentação do GCC. O resumo do gcov está em [docs/gcov/resumo.txt](gcov/resumo.txt).
+Rodei `make coverage` com os 24 testes. O gcov marcou **129 de 131 linhas executáveis (98,47%)**, acima da meta de 70%.
 
 | Algoritmo | Linhas executadas | Linhas executáveis | Cobertura |
 |---|---:|---:|---:|
@@ -10,6 +10,5 @@ O alvo `make coverage` executou os 24 testes com instrumentação do GCC. O resu
 | Merge | 28 | 30 | 93,33% |
 | Quick | 30 | 30 | 100% |
 | Heap | 31 | 31 | 100% |
-| **Total** | **129** | **131** | **98,47%** |
 
-A cobertura total superou a meta de 70%. Os testes do Heap incluem duplicatas, um número negativo, um vetor decrescente, um vetor unitário e um vazio. As duas linhas descobertas do Merge imprimem a mensagem de falha de alocação e encerram o processo. A suíte não simula essa falha.
+No Heap, testei um vetor com um número negativo e duplicatas, um vetor decrescente, um unitário e um vazio. As duas linhas que faltaram são do Merge. Elas mostram o erro e encerram o processo quando a alocação do vetor auxiliar falha. Esse caso ficou fora da suíte. [Resumo do gcov](gcov/resumo.txt)

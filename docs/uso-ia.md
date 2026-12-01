@@ -1,10 +1,7 @@
-# Uso de ferramentas de IA
+# Uso de IA no trabalho
 
-| Solicitação | Apoio do ChatGPT | Validação registrada |
-|---|---|---|
-| Preparar a estrutura inicial do trabalho | Estrutura em C, Bubble Sort como exemplo, testes, Makefile e modelos de relatórios | Compilação e execução da suíte no Ubuntu via WSL |
-| Retomar após o Quick Sort | Código do Heap Sort, integração e casos de teste | Execução do Heap no terminal e 24 testes aprovados |
-| Implementar o benchmark | Versão piloto e expansão para os seis algoritmos | CSV com 81 combinações e validação de cada vetor contra `qsort` |
-| Interpretar as ferramentas e preparar a publicação | Diagnóstico do Cppcheck e redação dos relatórios a partir das saídas reais | Cppcheck reexecutado sem diagnósticos e resultados brutos versionados |
+Usei o ChatGPT para montar a estrutura inicial do projeto, com Bubble Sort de exemplo, Makefile e modelos dos relatórios. Voltei a usar a ferramenta depois do Quick Sort para ajudar a implementar o Heap, montar os testes e escrever o benchmark.
 
-O piloto permitiu conferir o formato do CSV e o procedimento de medição antes de ampliar a matriz. A validação com `qsort` verifica tanto a ordem quanto a preservação dos elementos. As saídas brutas ficam no repositório para que os números dos relatórios possam ser conferidos.
+Fiz a primeira medição só com o Bubble e um vetor de 1.000 elementos. Depois de conferir o CSV no terminal, rodei o benchmark completo. Também usei o ChatGPT para entender o aviso do Cppcheck sobre `argv` e organizar os relatórios a partir dos resultados que saíram no WSL.
+
+A versão publicada foi conferida com os 24 testes, o benchmark e as ferramentas do Makefile.

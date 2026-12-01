@@ -1,5 +1,5 @@
-# Análise estática com cppcheck
+# Cppcheck
 
-O alvo `make cppcheck` executou o Cppcheck 2.19.0 com `--enable=warning,style,performance,portability --std=c11 --error-exitcode=1 -I src src tests`.
+Na primeira execução, o Cppcheck 2.19.0 apontou `constParameter` em `src/main.c`. O programa só lê os argumentos da linha de comando, então declarei as strings de `argv` como `const`.
 
-A execução inicial apontou `constParameter` em `src/main.c`, pois o programa apenas lê as strings de `argv`. Após acrescentar `const`, a recompilação com GCC e os 24 testes passaram. A execução final analisou nove arquivos sem diagnósticos. [Saída bruta](cppcheck_bruto.txt)
+Recompilei, rodei os testes e executei `make cppcheck` de novo. Os nove arquivos passaram pela análise sem apontamentos. [Saída do Cppcheck](cppcheck_bruto.txt)

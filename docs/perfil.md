@@ -1,6 +1,6 @@
-# Profiling com gprof
+# Perfil de execução
 
-O alvo `make profile` executou os seis algoritmos sobre cópias do mesmo vetor pseudoaleatório de 50.000 elementos, gerado com `srand(42)`. A compilação usou GCC 15.2.0 e `-O0 -g -pg` no Ubuntu 26.04.1 LTS sob WSL, em um Intel Core i5-13420H.
+O `make profile` rodou os seis algoritmos sobre cópias do mesmo vetor aleatório de 50.000 elementos. Usei GCC 15.2.0 com `-O0 -g -pg` no Ubuntu pelo WSL.
 
 | Função | Tempo próprio | Parcela amostrada | Chamadas |
 |---|---:|---:|---:|
@@ -8,6 +8,6 @@ O alvo `make profile` executou os seis algoritmos sobre cópias do mesmo vetor p
 | selectionSort | 1,52 s | 18,31% | 1 |
 | insertionSort | 1,28 s | 15,42% | 1 |
 
-O grafo registra 74.999 chamadas de `heapSort` para `restaurarHeap`, somando a construção do heap e as extrações. Das 737.386 chamadas de `trocar`, 49.999 vieram diretamente de `heapSort` e 687.387 vieram de `restaurarHeap`.
+O Bubble ficou com cerca de dois terços do tempo amostrado. Nesse vetor, fez mais de 1,2 bilhão de comparações e 623 milhões de trocas. Os outros dois algoritmos quadráticos, Selection e Insertion, ocuparam quase todo o restante.
 
-Os três algoritmos quadráticos concentraram 99,75% do tempo amostrado. O Bubble realizou mais de 1,2 bilhão de comparações e 623 milhões de trocas nessa entrada. Como a resolução foi de 0,01 s por amostra, funções rápidas podem aparecer com tempo próprio de 0,00 s mesmo tendo sido executadas. [Perfil bruto](perfil_bruto.txt)
+No grafo de chamadas, `heapSort` chamou `restaurarHeap` 74.999 vezes. Das 737.386 chamadas a `trocar`, 49.999 vieram direto de `heapSort` e as demais vieram de `restaurarHeap`. O gprof amostrou em intervalos de 0,01 s, então uma função rápida pode aparecer com 0,00 s mesmo tendo sido chamada. [Saída do gprof](perfil_bruto.txt)
