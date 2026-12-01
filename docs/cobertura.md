@@ -1,18 +1,15 @@
 # Cobertura de testes
 
-Fonte dos dados: `docs/gcov/resumo.txt` e arquivos `.gcov` gerados por `make coverage`.
+O alvo `make coverage` executou os 24 testes com instrumentação do GCC. O resumo do gcov está em [docs/gcov/resumo.txt](gcov/resumo.txt).
 
 | Algoritmo | Linhas executadas | Linhas executáveis | Cobertura |
 |---|---:|---:|---:|
-| Bubble | | | |
-| Selection | | | |
-| Insertion | | | |
-| Merge | | | |
-| Quick | | | |
-| Heap | | | |
-| Total | | | |
+| Bubble | 14 | 14 | 100% |
+| Selection | 13 | 13 | 100% |
+| Insertion | 13 | 13 | 100% |
+| Merge | 28 | 30 | 93,33% |
+| Quick | 30 | 30 | 100% |
+| Heap | 31 | 31 | 100% |
+| **Total** | **129** | **131** | **98,47%** |
 
-Divida a soma das linhas executadas pela soma das executáveis e multiplique por 100. A meta é 70% ou mais considerando somente os seis arquivos de algoritmos.
-
-Descreva as linhas que ficaram sem execução, os testes acrescentados e o que permaneceu descoberto.
-
+A cobertura total superou a meta de 70%. Os testes do Heap incluem duplicatas, um número negativo, um vetor decrescente, um vetor unitário e um vazio. As duas linhas descobertas do Merge imprimem a mensagem de falha de alocação e encerram o processo. A suíte não simula essa falha.

@@ -1,0 +1,57 @@
+        -:    0:Source:src/avancados/heap.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+       12:    3:static void trocar(int v[], int i, int j, Metricas *m)
+        -:    4:{
+       12:    5:    int temp = v[i];
+       12:    6:    v[i] = v[j];
+       12:    7:    v[j] = temp;
+       12:    8:    ++m->trocas;
+       12:    9:}
+        -:   10:
+       11:   11:static void restaurarHeap(int v[], int n, int raiz, Metricas *m)
+        -:   12:{
+        -:   13:    /* Apenas os índices abaixo de n / 2 têm filhos. */
+       16:   14:    while (raiz < n / 2) {
+        9:   15:        int esquerdo = 2 * raiz + 1;
+        9:   16:        int direito = esquerdo + 1;
+        9:   17:        int maior = raiz;
+        -:   18:
+        9:   19:        ++m->comparacoes;
+        9:   20:        if (v[esquerdo] > v[maior]) {
+        5:   21:            maior = esquerdo;
+        -:   22:        }
+        -:   23:
+        9:   24:        if (direito < n) {
+        6:   25:            ++m->comparacoes;
+        6:   26:            if (v[direito] > v[maior]) {
+        2:   27:                maior = direito;
+        -:   28:            }
+        -:   29:        }
+        -:   30:
+        9:   31:        if (maior == raiz) {
+        4:   32:            break;
+        -:   33:        }
+        -:   34:
+        5:   35:        trocar(v, raiz, maior, m);
+        5:   36:        raiz = maior;
+        -:   37:    }
+       11:   38:}
+        -:   39:
+        4:   40:void heapSort(int v[], int n, Metricas *m)
+        -:   41:{
+        4:   42:    if (n < 2) {
+        2:   43:        return;
+        -:   44:    }
+        -:   45:
+        -:   46:    /* Constrói o max-heap do último pai até a raiz. */
+        6:   47:    for (int pai = n / 2 - 1; pai >= 0; --pai) {
+        4:   48:        restaurarHeap(v, n, pai, m);
+        -:   49:    }
+        -:   50:
+        -:   51:    /* Coloca o maior na posição final e reduz o trecho ativo. */
+        9:   52:    for (int fim = n - 1; fim > 0; --fim) {
+        7:   53:        trocar(v, 0, fim, m);
+        7:   54:        restaurarHeap(v, fim, 0, m);
+        -:   55:    }
+        -:   56:}

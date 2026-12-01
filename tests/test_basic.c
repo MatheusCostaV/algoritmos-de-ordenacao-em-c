@@ -43,8 +43,6 @@ int main(void)
     printf("%s: Bubble com 3 comparações e 2 trocas\n", metricas_corretas ? "PASSOU" : "FALHOU");
     falhas += !metricas_corretas;
 
-    /* TODO: acrescente pelo menos dois casos para cada algoritmo implementado. */
-    puts("Escopo da suíte inicial: Bubble Sort.");
     int selection_exemplo[] = {3, 1, 2};
 int selection_duplicatas[] = {3, -1, 3, 0};
 

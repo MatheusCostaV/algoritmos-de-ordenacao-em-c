@@ -1,16 +1,10 @@
 # Uso de ferramentas de IA
 
-- [x] ChatGPT
-
-| Solicitação real | O que a IA forneceu | O que a dupla adaptou e validou |
+| Solicitação | Apoio do ChatGPT | Validação registrada |
 |---|---|---|
-| “Prepare todo esse trabalho pra eu começar a fazer” | Estrutura inicial em C, Bubble Sort como exemplo, testes do exemplo, alvos do Makefile e modelos de documentação. | [Preencher depois que a dupla revisar, adaptar e executar.] |
+| Preparar a estrutura inicial do trabalho | Estrutura em C, Bubble Sort como exemplo, testes, Makefile e modelos de relatórios | Compilação e execução da suíte no Ubuntu via WSL |
+| Retomar após o Quick Sort | Código do Heap Sort, integração e casos de teste | Execução do Heap no terminal e 24 testes aprovados |
+| Implementar o benchmark | Versão piloto e expansão para os seis algoritmos | CSV com 81 combinações e validação de cada vetor contra `qsort` |
+| Interpretar as ferramentas e preparar a publicação | Diagnóstico do Cppcheck e redação dos relatórios a partir das saídas reais | Cppcheck reexecutado sem diagnósticos e resultados brutos versionados |
 
-- [ ] Compilamos e testamos todos os trechos que usamos.
-- [ ] Ambos conseguimos explicar cada algoritmo, as métricas e as ferramentas.
-- [ ] Registramos outros pedidos de ajuda e o que mudamos.
-
-## Reflexão final
-
-[Em três a cinco linhas, explique em que a IA ajudou, o que exigiu correção e o que a dupla aprendeu.]
-
+O piloto permitiu conferir o formato do CSV e o procedimento de medição antes de ampliar a matriz. A validação com `qsort` verifica tanto a ordem quanto a preservação dos elementos. As saídas brutas ficam no repositório para que os números dos relatórios possam ser conferidos.

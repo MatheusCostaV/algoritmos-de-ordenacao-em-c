@@ -22,7 +22,7 @@ static const Algoritmo algoritmos[] = {
     {"heap", heapSort},
 };
 
-int main(int argc, char *argv[])
+int main(int argc, const char *argv[])
 {
     if (argc < 2 || argc > 3) {
         fprintf(stderr, "Uso: %s <n> [bubble|selection|insertion|merge|quick|heap]\n", argv[0]);

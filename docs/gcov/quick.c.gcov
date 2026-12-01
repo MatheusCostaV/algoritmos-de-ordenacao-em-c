@@ -1,0 +1,56 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+       10:    3:static void ordenarTrecho(int v[], int esquerda, int direita, Metricas *m)
+        -:    4:{
+       10:    5:    int i = esquerda;
+       10:    6:    int j = direita;
+        -:    7:
+        -:    8:    /* O valor central evita escolher sempre uma extremidade como pivô. */
+       10:    9:    int pivo = v[esquerda + (direita - esquerda) / 2];
+        -:   10:
+       33:   11:    while (i <= j) {
+        -:   12:        while (1) {
+       16:   13:            ++m->comparacoes;
+       16:   14:            if (v[i] >= pivo) {
+       13:   15:                break;
+        -:   16:            }
+        3:   17:            ++i;
+        -:   18:        }
+        -:   19:
+        -:   20:        while (1) {
+       20:   21:            ++m->comparacoes;
+       20:   22:            if (v[j] <= pivo) {
+       13:   23:                break;
+        -:   24:            }
+        7:   25:            --j;
+        -:   26:        }
+        -:   27:
+       13:   28:        if (i <= j) {
+       13:   29:            if (i != j) {
+        7:   30:                int temporario = v[i];
+        7:   31:                v[i] = v[j];
+        7:   32:                v[j] = temporario;
+        7:   33:                ++m->trocas;
+        -:   34:            }
+       13:   35:            ++i;
+       13:   36:            --j;
+        -:   37:        }
+        -:   38:    }
+        -:   39:
+       10:   40:    if (esquerda < j) {
+        3:   41:        ordenarTrecho(v, esquerda, j, m);
+        -:   42:    }
+       10:   43:    if (i < direita) {
+        4:   44:        ordenarTrecho(v, i, direita, m);
+        -:   45:    }
+       10:   46:}
+        -:   47:
+        5:   48:void quickSort(int v[], int n, Metricas *m)
+        -:   49:{
+        5:   50:    if (n < 2) {
+        2:   51:        return;
+        -:   52:    }
+        -:   53:
+        3:   54:    ordenarTrecho(v, 0, n - 1, m);
+        -:   55:}

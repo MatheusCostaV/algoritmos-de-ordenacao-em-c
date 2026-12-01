@@ -1,10 +1,5 @@
 # Análise estática com cppcheck
 
-- Comando: `make cppcheck`
-- Referência: `docs/cppcheck_bruto.txt`
+O alvo `make cppcheck` executou o Cppcheck 2.19.0 com `--enable=warning,style,performance,portability --std=c11 --error-exitcode=1 -I src src tests`.
 
-| Aviso ou erro | Arquivo e linha | Correção ou justificativa |
-|---|---|---|
-
-Registre o que foi apontado, corrigido e mantido. Se não houver apontamentos, registre isso com a versão da ferramenta e o comando usado.
-
+A execução inicial apontou `constParameter` em `src/main.c`, pois o programa apenas lê as strings de `argv`. Após acrescentar `const`, a recompilação com GCC e os 24 testes passaram. A execução final analisou nove arquivos sem diagnósticos. [Saída bruta](cppcheck_bruto.txt)

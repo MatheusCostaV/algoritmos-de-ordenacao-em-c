@@ -4,7 +4,7 @@
 **Autor:** Matheus Victor de Assis Costa  
 **Vídeo:** [preencher depois da gravação]
 
-Esta base acompanha o laboratório do professor. O Bubble Sort funciona como exemplo de implementação, teste e contagem. Os outros cinco algoritmos têm arquivos próprios com instruções de implementação. Os relatórios devem registrar as medições do projeto.
+O projeto implementa seis algoritmos de ordenação em C. A suíte tem 24 testes e o benchmark registra 81 combinações de algoritmo, cenário e tamanho. Os resultados estão em [docs/analise.md](docs/analise.md), [docs/cobertura.md](docs/cobertura.md), [docs/perfil.md](docs/perfil.md) e [docs/cppcheck.md](docs/cppcheck.md).
 
 ## Primeira sessão
 

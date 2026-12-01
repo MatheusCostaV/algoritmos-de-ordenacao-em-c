@@ -1,0 +1,26 @@
+        -:    0:Source:src/basicos/bubble.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+        6:    3:void bubbleSort(int v[], int n, Metricas *m)
+        -:    4:{
+       11:    5:    for (int limite = n; limite > 1; --limite) {
+        8:    6:        int houve_troca = 0;
+        -:    7:
+        -:    8:        /* O maior elemento desta passada termina na posição limite - 1. */
+       22:    9:        for (int i = 1; i < limite; ++i) {
+       14:   10:            ++m->comparacoes;
+       14:   11:            if (v[i - 1] > v[i]) {
+        8:   12:                int anterior = v[i - 1];
+        8:   13:                v[i - 1] = v[i];
+        8:   14:                v[i] = anterior;
+        8:   15:                ++m->trocas;
+        8:   16:                houve_troca = 1;
+        -:   17:            }
+        -:   18:        }
+        -:   19:
+        8:   20:        if (!houve_troca) {
+        3:   21:            break;
+        -:   22:        }
+        -:   23:    }
+        6:   24:}
+        -:   25:
