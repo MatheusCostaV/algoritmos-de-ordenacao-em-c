@@ -8,6 +8,8 @@ Optei por fazer o trabalho individualmente. Como também vou apresentar sozinho,
 
 Implementei Bubble, Selection, Insertion, Merge, Quick e Heap Sort. Usei os mesmos vetores para comparar o tempo, as comparações e as trocas de cada algoritmo.
 
+Desenvolvi parte do projeto no meu computador pessoal, com um AMD Ryzen 7 5700X, e parte no computador corporativo da Digisystem, onde trabalho. As medições do benchmark publicadas no repositório foram feitas em um Intel Core i5-13420H, com Ubuntu no WSL.
+
 ## Como rodar
 
 Usei o Ubuntu pelo WSL com GCC, Make, gcov, gprof e Cppcheck. Na pasta do projeto, rode:
