@@ -4,7 +4,7 @@ Trabalho de Algoritmos e Estruturas de Dados I da UFMA, terceira unidade.
 
 Matheus Victor de Assis Costa
 
-Link do video da apresentação:
+Link do video da apresentação: https://youtu.be/sAF-9c-HdF4
  
 Optei por fazer o trabalho individualmente. Como também vou apresentar sozinho, a previsão é de cerca de 10 minutos, dentro do limite de 20 minutos.
 
